@@ -48,6 +48,8 @@ compose.desktop {
         mainClass = "de.bgghome.webtrees.nativ.gedaudit.MainKt"
         jvmArgs += "-Dgedaudit.versionName=$versionName"
         jvmArgs += "-Dgedaudit.build=$commitZahl"
+        // Bis zur Haelfte des Arbeitsspeichers statt eines Viertels (Java-Vorgabe): Dateien mit weit ueber 100.000 Personen
+        jvmArgs += "-XX:MaxRAMPercentage=50"
 
         nativeDistributions {
             targetFormats(TargetFormat.Deb, TargetFormat.Dmg)
